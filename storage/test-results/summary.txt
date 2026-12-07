@@ -1,0 +1,10 @@
+Backend test summary - 2026-12-04 10.55
+PHP 8.3.36 (cli) (built: Oct 26 2026 09:51:04) (ZTS Visual C++ 2019 x64)
+Total: 174  Passed: 173  Failed: 1  Time: 224 s
+
+FAILED: Tests\Feature\SecurityTest > test_tamper_alarm_finds_injected_files_and_quarantines_scripts_in_uploads
+File: C:\Users\DESIGN\Downloads\porcelainetiles-stone-redesign\porcelainetiles\tests\Feature\SecurityTest.php:127
+Tests\Feature\SecurityTest::test_tamper_alarm_finds_injected_files_and_quarantines_scripts_in_uploads
+Failed asserting that an array contains 'C:\Users\DESIGN\Downloads\porcelainetiles-stone-redesign\porcelainetiles\app\Support/Zz6b124e0b5f92bHelper.php'.
+C:\Users\DESIGN\Downloads\porcelainetiles-stone-redesign\porcelainetiles\tests\Feature\SecurityTest.php:142
+

@@ -1,0 +1,663 @@
+diff --git a/assets/css/theme-stone.css b/assets/css/theme-stone.css
+new file mode 100644
+index 0000000..60f9813
+--- /dev/null
++++ b/assets/css/theme-stone.css
+@@ -0,0 +1,281 @@
++/* ==========================================================================
++   "Stone & Brass" theme — loads after site.css and overrides it.
++   Warm stone ground, charcoal ink, brass accent, Cormorant Garamond + Manrope.
++   To switch the theme off, remove the <link> to this file in layouts/site.blade.php.
++   ========================================================================== */
++
++:root {
++    /* Old token names are kept so every existing rule picks up the new palette. */
++    --forest: #1b1916;      /* charcoal: buttons, headings, dark bands */
++    --forest-2: #2a2622;
++    --forest-3: #3a352e;
++    --leaf: #7a5a2e;        /* brass (text-safe on stone and white) */
++    --leaf-soft: #efe7da;
++    --lime: #f2ede4;        /* light accent on dark backgrounds */
++    --lime-2: #e6dccb;
++    --soil: #7a5a2e;
++    --cream: #f2ede4;       /* page ground */
++    --paper: #ffffff;
++    --ink: #1b1916;
++    --muted: #5c554b;
++    --line: #e2d9ca;
++    --wa: #1f7a45;
++    --wa-soft: #e5f1ea;
++
++    --stone-2: #fbf8f3;     /* lighter band */
++    --stone-3: #e9e2d5;     /* darker band */
++    --brass-light: #d9bf8f; /* brass on charcoal */
++
++    --radius-sm: 4px;
++    --radius: 6px;
++    --radius-lg: 8px;
++    --shadow-sm: 0 1px 2px rgba(27, 25, 22, .05), 0 2px 6px rgba(27, 25, 22, .04);
++    --shadow: 0 14px 34px -16px rgba(27, 25, 22, .28);
++    --shadow-lg: 0 30px 60px -24px rgba(27, 25, 22, .4);
++
++    --font-sans: Manrope, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
++    --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
++}
++
++body { background: var(--cream); color: var(--ink); }
++a:hover { color: inherit; }
++:focus-visible { outline-color: var(--leaf); }
++
++/* ---------- Type ---------- */
++.section__title, .hero__title, .page-hero__title, .pdp__title, .cta-band h2, .help-strip h2,
++.contact-card h2, .contact-card h3, .prose h2, .qe__title, .checkout__form h2, .checkout__head h2,
++.empty-cart h2, .thanks h1, .quote__title, .post-cta__title, .post-form__title, .post-faq h2,
++.city-form__title, .empty-state h1, .brand__text b {
++    font-family: var(--font-serif); font-weight: 500; letter-spacing: -.005em;
++}
++/* Cormorant uses old-style figures by default; sizes and stats read better with lining figures. */
++[class], h1, h2, h3 { font-variant-numeric: lining-nums; }
++.section__title { font-size: clamp(34px, 4.2vw, 52px); line-height: 1.05; color: var(--ink); }
++.kicker, .eyebrow, .pdp__cat, .card-p__cat, .qe__kicker {
++    color: var(--leaf); font-weight: 700; letter-spacing: .2em; font-size: 12px; text-transform: uppercase;
++}
++.prose h2 { font-size: 32px; }
++.brand__text b { font-size: 25px; font-weight: 600; }
++
++/* ---------- Buttons: pills ---------- */
++.btn, .hbtn { border-radius: 999px; }
++.btn--sm { border-radius: 999px; }
++.btn--primary:hover { background: var(--forest-3); }
++.btn--outline { background: transparent; border-color: var(--ink); color: var(--ink); }
++.btn--outline:hover { background: var(--ink); color: var(--cream); }
++.btn--wa:hover, .hbtn--wa:hover { background: #18633a; border-color: #18633a; }
++.btn--light { background: var(--cream); color: var(--ink); border-color: var(--cream); }
++.btn--light:hover { background: var(--lime-2); }
++.icon-btn { border-radius: 999px; background: transparent; border-color: var(--line); }
++.icon-btn:hover { border-color: var(--ink); }
++.link-arrow { color: var(--ink); border-bottom: 1px solid var(--ink); padding-bottom: 2px; }
++.hbtn { background: transparent; border-color: var(--ink); color: var(--ink); }
++.hbtn--dark { background: var(--ink); color: var(--cream); }
++
++/* ---------- Header ---------- */
++.header { background: rgba(242, 237, 228, .95); border-bottom-color: var(--line); }
++.nav__link { font-weight: 500; border-radius: 0; padding: 10px 12px; }
++.nav__link:hover, .nav__link.is-active { background: transparent; color: var(--leaf); }
++.nav__link.is-active { box-shadow: inset 0 -2px 0 var(--leaf); border-radius: 0; }
++.mega { border-radius: var(--radius); background: var(--stone-2); }
++.mega__link { border-radius: var(--radius-sm); }
++.mega__icon { border-radius: 999px; }
++.drawer__panel { background: var(--cream); }
++
++/* ---------- Hero slider: stone, split, arched photo ---------- */
++.hero { color: var(--ink); background: var(--cream); }
++.hero::after { display: none; }
++.hslide, .hslide--dark, .hslide--light { background: var(--cream); color: var(--ink); }
++.hslide__inner { grid-template-columns: 1fr 1.05fr; gap: 56px; padding-top: 56px; padding-bottom: 80px; min-height: 580px; }
++.hslide .eyebrow { border: 0; padding: 0; color: var(--leaf); }
++.hslide .hero__title { font-size: clamp(42px, 5.6vw, 76px); line-height: 1.02; margin: 18px 0 20px; }
++.hslide .hero__lead { color: #4a443c; font-size: 18px; line-height: 1.6; }
++.hslide .btn--light { background: var(--ink); color: var(--cream); border-color: var(--ink); }
++.hslide .btn--light:hover { background: var(--forest-3); }
++.hslide .btn--ghost { color: var(--ink); border-color: var(--ink); background: transparent; }
++.hslide .btn--ghost:hover { background: rgba(27, 25, 22, .06); }
++.hslide__offer { background: var(--ink); color: var(--cream); }
++.hslide__visual { border-radius: 4px 160px 4px 4px; box-shadow: none; aspect-ratio: 5 / 4; background: var(--stone-3); }
++.hslide__product, .hslide--light .hslide__product { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); }
++.hero__arrow { border-color: var(--ink); background: var(--cream); color: var(--ink); }
++.hero__arrow:hover { background: var(--ink); color: var(--cream); }
++.hero__dots button { background: rgba(27, 25, 22, .25); }
++.hero__dots button.is-active { background: var(--ink); }
++
++/* Search + key numbers under the hero */
++.hero-search-band { background: var(--cream); padding: 0 0 48px; }
++.hero-search { border: 1px solid #d4c9b6; border-radius: 999px; box-shadow: none; padding: 6px 6px 6px 20px; }
++.hero-search .btn { border-radius: 999px; }
++.home-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; list-style: none; margin: 32px 0 0; padding: 0; border-top: 1px solid var(--line); }
++.home-stats li { padding-top: 18px; }
++.home-stats b { display: block; font-family: var(--font-serif); font-weight: 600; font-size: 32px; line-height: 1.1; }
++.home-stats span { font-size: 14px; color: var(--muted); }
++
++/* ---------- Sections ---------- */
++.section { padding: 88px 0; }
++.section--white { background: var(--stone-2); border-color: var(--line); }
++.section--stone { background: var(--stone-3); }
++.section__head { margin-bottom: 40px; }
++
++/* Collections: big photo cards */
++.coll-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
++.coll-card { display: flex; flex-direction: column; gap: 14px; color: var(--ink); }
++.coll-card__img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius-sm); background: var(--stone-3); transition: transform .3s; }
++.coll-card__media { overflow: hidden; border-radius: var(--radius-sm); }
++.coll-card:hover .coll-card__img { transform: scale(1.03); }
++.coll-card__row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
++.coll-card__name { font-family: var(--font-serif); font-weight: 600; font-size: 30px; line-height: 1.1; }
++.coll-card__count { font-size: 13px; color: var(--muted); white-space: nowrap; }
++.coll-card__blurb { font-size: 15px; color: #4a443c; line-height: 1.55; }
++
++/* Shop by size / finish */
++.shop-by { display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px 64px; }
++.shop-by h2 { font-family: var(--font-serif); font-weight: 500; font-size: 36px; margin-bottom: 18px; }
++.size-list, .finish-list { display: flex; flex-wrap: wrap; gap: 12px; list-style: none; margin: 0; padding: 0; }
++.size-link { display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 12px 20px; border: 1px solid #d4c9b6; border-radius: var(--radius-sm); background: #fff; color: var(--ink); }
++.size-link:hover { border-color: var(--ink); }
++.size-link i { flex: none; border: 1.5px solid var(--ink); }
++.size-link strong { display: block; }
++.size-link small { font-size: 13px; color: var(--muted); }
++.finish-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border: 1px solid var(--ink); border-radius: 999px; font-weight: 600; color: var(--ink); }
++.finish-link:hover { background: var(--ink); color: var(--cream); }
++
++/* Product cards */
++.card-p { border-color: var(--line); border-radius: var(--radius-sm); }
++.card-p:hover { border-color: #d4c9b6; }
++.card-p__media { border-bottom: 0; aspect-ratio: 4 / 5; overflow: hidden; }
++.card-p__media .pimg { object-fit: cover; background: var(--stone-3); }
++.card-p__badge { background: var(--cream); color: var(--ink); border-radius: 999px; }
++.card-p__name { font-family: var(--font-serif); font-weight: 600; font-size: 23px; line-height: 1.15; }
++.card-p__cat { font-size: 11px; letter-spacing: .16em; }
++.card-p__spec { font-size: 13px; color: var(--muted); }
++.pimg--ph { background: linear-gradient(135deg, #ece5d8, #e1d7c6); }
++
++/* Features: quiet columns with a rule on top */
++.feature-grid { gap: 32px; }
++.feature { background: transparent; border-radius: 0; border-top: 1px solid var(--ink); padding: 20px 0 0; }
++.feature__icon { width: auto; height: auto; background: transparent; color: var(--leaf); margin-bottom: 12px; }
++.feature h3 { font-size: 18px; color: var(--ink); }
++
++/* Steps: one ruled grid */
++.steps { gap: 1px; background: #cfc4b1; border: 1px solid #cfc4b1; }
++.step { border: 0; border-radius: 0; background: var(--cream); padding: 30px 28px; }
++.step::before { color: var(--leaf); font-size: 46px; }
++.section--stone .step { background: var(--cream); }
++
++/* Dealer band with photo */
++.dealer-band { position: relative; overflow: hidden; background: var(--ink); color: var(--cream); }
++.dealer-band__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .28; }
++.dealer-band__inner { position: relative; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-end; justify-content: space-between; padding-top: 112px; padding-bottom: 112px; }
++.dealer-band__copy { max-width: 680px; display: grid; gap: 16px; }
++.dealer-band .kicker { color: var(--brass-light); margin: 0; }
++.dealer-band h2 { font-family: var(--font-serif); font-weight: 500; font-size: clamp(38px, 4.6vw, 60px); line-height: 1.02; }
++.dealer-band p { color: #dcd4c6; font-size: 17px; }
++.dealer-band__btns { display: flex; flex-wrap: wrap; gap: 12px; }
++.dealer-band .btn--outline { border-color: var(--cream); color: var(--cream); }
++.dealer-band .btn--outline:hover { background: var(--cream); color: var(--ink); }
++
++/* About split with arched photo */
++.about-split { display: grid; grid-template-columns: .9fr 1.1fr; gap: 56px; align-items: center; }
++.about-split__img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 160px 4px 4px 4px; }
++.about-split__copy { display: grid; gap: 28px; }
++.contact-card { border-radius: var(--radius); background: #fff; }
++
++/* CTA bands elsewhere */
++.cta-band, .help-strip { border-radius: var(--radius); background: var(--ink); }
++
++/* ---------- Inner page heads: stone instead of black ---------- */
++.page-hero { background: var(--cream); color: var(--ink); border-bottom: 1px solid var(--line); padding: 40px 0 44px; }
++.page-hero__title { font-size: clamp(40px, 5vw, 64px); line-height: 1.02; }
++.page-hero__lead { color: #4a443c; }
++.crumbs { color: var(--muted); }
++.crumbs a:hover { color: var(--ink); }
++.crumbs [aria-current] { color: var(--ink); font-weight: 600; }
++.page-hero .btn--light { background: var(--ink); color: var(--cream); border-color: var(--ink); }
++.page-hero .btn--ghost { color: var(--ink); border-color: var(--ink); }
++.page-hero .eyebrow { border: 0; padding: 0; }
++
++/* ---------- Catalogue ---------- */
++.catalog__side { border-radius: var(--radius); background: var(--stone-2); }
++.filters__cats a, .catalog__side a { border-radius: var(--radius-sm); }
++.filters__cats a.is-active, .catalog__side a.is-active { background: var(--ink); }
++.catalog__search, .catalog__sort select { border-radius: 999px; }
++.paging__item { border-radius: 999px; }
++
++/* ---------- Product page ---------- */
++.pdp__stage { border-radius: var(--radius-sm); border: 0; background: var(--stone-3); }
++.pdp__thumb { border-radius: var(--radius-sm); }
++.pdp__thumb.is-active { border-color: var(--ink); }
++.pdp__title { font-size: clamp(40px, 4.6vw, 60px); line-height: 1; }
++.pdp__buy { border-radius: var(--radius); background: var(--stone-2); box-shadow: none; }
++.pack span { border-radius: var(--radius-sm); }
++.pack input:checked + span { background: var(--ink); color: var(--cream); box-shadow: none; border-color: var(--ink); }
++.ptabs { border-radius: var(--radius); }
++.ptabs__tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--leaf); }
++.faq { border-radius: var(--radius-sm); }
++
++/* ---------- Forms & pop-ups ---------- */
++.f input, .f select, .f textarea, .qe__field input { border: 1px solid #d4c9b6; border-radius: var(--radius-sm); }
++.f input:focus, .f select:focus, .f textarea:focus { border-color: var(--ink); box-shadow: 0 0 0 3px rgba(122, 90, 46, .18); }
++.seg__opt span { border-color: var(--ink); }
++.qe { border-radius: var(--radius); background: var(--stone-2); }
++.checkout__items, .checkout__form, .quote__card, .prose, .city-form, .side-box, .toc, .post-end-cta { border-radius: var(--radius); }
++.post-form { background: var(--ink); border-radius: var(--radius); }
++
++/* ---------- Footer ---------- */
++.footer { background: var(--ink); color: #cfc6b6; }
++.footer__title { color: var(--cream); }
++.footer__links a:hover, .footer__contact a:hover { color: var(--brass-light); }
++.footer__contact .icon { color: var(--brass-light); }
++.footer__bottom { border-top-color: #3a352e; }
++.social a { border-radius: 999px; }
++
++.wa-float { box-shadow: 0 10px 25px -8px rgba(31, 122, 69, .6); }
++.mbar { background: var(--cream); }
++
++/* ---------- Responsive ---------- */
++@media (max-width: 1100px) {
++    .coll-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
++    .home-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
++}
++@media (max-width: 960px) {
++    .hslide__inner { grid-template-columns: 1fr; gap: 28px; padding-top: 28px; padding-bottom: 64px; min-height: 0; }
++    .hslide__visual { border-radius: 4px 96px 4px 4px; aspect-ratio: 16 / 11; }
++    .shop-by, .about-split { grid-template-columns: 1fr; }
++    .about-split__img { aspect-ratio: 16 / 11; border-radius: 96px 4px 4px 4px; }
++}
++@media (max-width: 720px) {
++    .section { padding: 56px 0; }
++    .coll-grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin-right: -16px; padding-right: 16px; }
++    .coll-card { flex: 0 0 78%; scroll-snap-align: start; }
++    .coll-card__name { font-size: 24px; }
++    .size-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
++    .size-link { padding: 12px 14px; }
++    .size-link i { display: none; }
++    .dealer-band__inner { padding-top: 56px; padding-bottom: 56px; }
++    .dealer-band__btns, .dealer-band__btns .btn { width: 100%; }
++    .home-stats b { font-size: 26px; }
++    .hslide .hero__title { font-size: 44px; }
++}
++
++/* Shop by application */
++.app-card { border-radius: var(--radius-sm); border-color: #d4c9b6; }
++.app-card:hover { border-color: var(--ink); box-shadow: none; }
++.app-card__icon { border-radius: 999px; background: var(--leaf-soft); color: var(--leaf); }
++@media (max-width: 480px) {
++    .app-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
++    .app-card { padding: 12px; }
++    .app-card small, .app-card__icon { display: none; }
++}
++
++/* Collection pages: quick "look" chips */
++.looks { display: flex; flex-wrap: wrap; gap: 8px; margin: -4px 0 22px; }
++.looks__chip { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 16px; border: 1px solid var(--ink); border-radius: 999px; font-size: 14px; font-weight: 600; color: var(--ink); background: transparent; }
++.looks__chip span { font-size: 12px; font-weight: 500; color: var(--muted); }
++.looks__chip:hover, .looks__chip.is-active { background: var(--ink); color: var(--cream); }
++.looks__chip:hover span, .looks__chip.is-active span { color: var(--lime-2); }
++@media (max-width: 720px) { .looks { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; margin-right: -16px; } .looks__chip { flex: none; } }
++
++/* Product page: jump to the box calculator */
++.pdp__calc-link { display: inline-flex; align-items: center; gap: 8px; justify-self: start; font-size: 14px; font-weight: 600; color: var(--ink); border-bottom: 1px solid var(--ink); padding-bottom: 2px; }
++.pdp__calc-link .icon { color: var(--leaf); }
+diff --git a/resources/views/layouts/site.blade.php b/resources/views/layouts/site.blade.php
+index 32b0fec..8f55674 100644
+--- a/resources/views/layouts/site.blade.php
++++ b/resources/views/layouts/site.blade.php
+@@ -29,7 +29,7 @@
+         <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+     @endif
+     @if ($settings->get('bing_site_verification'))<meta name="msvalidate.01" content="{{ $settings->get('bing_site_verification') }}">@endif
+-    <meta name="theme-color" content="#111111">
++    <meta name="theme-color" content="#f2ede4">
+     @include('partials.head-icons')
+ 
+     <meta property="og:type" content="{{ trim($__env->yieldContent('og_type')) ?: 'website' }}">
+@@ -49,8 +49,10 @@
+ 
+     <link rel="preconnect" href="https://fonts.googleapis.com">
+     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
++    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+     <link rel="stylesheet" href="{{ asset('assets/css/site.css') }}?v={{ @filemtime(public_path('assets/css/site.css')) }}">
++    {{-- "Stone & Brass" redesign: remove this line to go back to the old black-and-white look. --}}
++    <link rel="stylesheet" href="{{ asset('assets/css/theme-stone.css') }}?v={{ @filemtime(public_path('assets/css/theme-stone.css')) }}">
+ 
+     @isset($trackRef)<meta name="ub-track" content="{{ $trackRef }}" data-endpoint="{{ route('track') }}">@endisset
+     @stack('head')
+diff --git a/resources/views/site/catalog.blade.php b/resources/views/site/catalog.blade.php
+index 49f1ebb..244c729 100644
+--- a/resources/views/site/catalog.blade.php
++++ b/resources/views/site/catalog.blade.php
+@@ -151,6 +151,24 @@
+                     </form>
+                 </div>
+ 
++                @php
++                    // Quick "look" chips (redesign): a one-tap search inside this collection, shown only when it finds designs.
++                    $looks = collect(['Statuario', 'Calacatta', 'Onyx', 'Gold', 'Black', 'Grey', 'Beige', 'White'])
++                        ->mapWithKeys(fn ($look) => [$look => rescue(fn () => \App\Models\Product::visible()
++                            ->when($current, fn ($q) => $q->where('category_id', $current->id))
++                            ->search($look)->count(), 0, report: false)])
++                        ->filter();
++                @endphp
++                @if ($looks->count() > 1)
++                    <nav class="looks" aria-label="Browse by look">
++                        <a href="{{ url()->current() }}" class="looks__chip {{ $term === '' ? 'is-active' : '' }}" @if ($term === '') aria-current="true" @endif>All looks</a>
++                        @foreach ($looks as $look => $count)
++                            @php($on = strcasecmp($term, $look) === 0)
++                            <a href="{{ url()->current().'?'.http_build_query(['q' => $look]) }}" class="looks__chip {{ $on ? 'is-active' : '' }}" @if ($on) aria-current="true" @endif rel="nofollow">{{ $look }} <span>{{ $count }}</span></a>
++                        @endforeach
++                    </nav>
++                @endif
++
+                 @if ($products->isEmpty())
+                     <div class="notice">
+                         <x-icon name="search" :size="22" />
+diff --git a/resources/views/site/home.blade.php b/resources/views/site/home.blade.php
+index cf13305..634c840 100644
+--- a/resources/views/site/home.blade.php
++++ b/resources/views/site/home.blade.php
+@@ -18,47 +18,97 @@
+     @endphp
+     @include('partials.hero-slider', ['banners' => $banners])
+ 
++    @php
++        $designCount = $categories->sum('products_count');
++        // Collection photos: the collection's own image if one is set in the admin, else a room photo from the catalogue.
++        $collectionPhotos = [
++            'polished-glazed-vitrified-tiles' => 'assets/tiles/porcious/clover-gold-room-1.webp',
++            'glazed-vitrified-tiles' => 'assets/tiles/porcious/stucco-grey-room-1.webp',
++            'porcelain-mosaic-tiles' => 'assets/tiles/porcious/hexagon-2-inch-mosaic-white-room-1.webp',
++            'porcelain-slabs' => 'assets/tiles/porcious/statuario-dallas-silver-room-1.webp',
++        ];
++        // Size links use the exact variant labels saved in the catalogue ("600 × 1200" or "600 × 1200 mm"), so the filter matches.
++        $sizeLabels = rescue(fn () => \App\Models\ProductVariant::query()
++            ->whereIn('product_id', \App\Models\Product::visible()->select('products.id'))
++            ->distinct()->pluck('label'), collect(), report: false);
++        $sizeLinks = collect([
++            ['600x1200', '600 × 1200 mm', '2 × 4 ft', 18, 36],
++            ['600x600', '600 × 600 mm', '2 × 2 ft', 28, 28],
++            ['300x600', '300 × 600 mm', '1 × 2 ft', 14, 28],
++        ])->map(function ($size) use ($sizeLabels) {
++            $size[] = $sizeLabels->first(fn ($label) => trim(preg_replace('/\D+/', 'x', $label), 'x') === $size[0]);
++            return $size;
++        })->filter(fn ($size) => $size[5] !== null);
++        $finishLinks = ['glossy' => 'High gloss', 'matt' => 'Matt (R9)', 'carving' => 'Carving'];
++        $mosaic = $categories->firstWhere('slug', 'porcelain-mosaic-tiles');
++    @endphp
++
+     <div class="hero-search-band">
+         <div class="wrap">
+             <form class="hero-search" action="{{ route('products.index') }}" method="get" role="search">
+                 <x-icon name="search" />
+                 <label class="sr-only" for="hero-q">Search products</label>
+-                <input id="hero-q" type="search" name="q" placeholder="Search tiles, e.g. statuario, 600×1200, wooden, parking…" autocomplete="off">
++                <input id="hero-q" type="search" name="q" placeholder="Search a design, size or finish — e.g. Statuario 600×1200" autocomplete="off">
+                 <button class="btn btn--primary" type="submit">Search</button>
+             </form>
+-            <ul class="hero__points">
+-                <li><x-icon name="check" :size="16" /> Factory-direct prices</li>
+-                <li><x-icon name="check" :size="16" /> Samples on request</li>
+-                <li><x-icon name="check" :size="16" /> Delivery across India</li>
++            <ul class="home-stats">
++                @if ($designCount)<li><b>{{ $designCount }}</b><span>designs in {{ $categories->where('products_count', '>', 0)->count() }} collections</span></li>@endif
++                <li><b>&lt; 0.05%</b><span>water absorption (PGVT)</span></li>
++                <li><b>Factory-direct</b><span>prices from Morbi, Gujarat</span></li>
++                <li><b>Pan-India</b><span>truck delivery, samples on request</span></li>
+             </ul>
+         </div>
+     </div>
+ 
+-    @include('partials.product-row', ['id' => 'most-inquired', 'kicker' => 'Best sellers', 'title' => 'Most inquired by dealers & builders', 'products' => $top, 'class' => 'section--white'])
+-
+-    <section class="section" id="categories">
++    <section class="section section--white" id="categories">
+         <div class="wrap">
+             <div class="section__head">
+                 <div>
+-                    <span class="kicker">Tile collections</span>
+-                    <h2 class="section__title">Porcelain tiles for every space</h2>
++                    <span class="kicker">Collections</span>
++                    <h2 class="section__title">Porcelain for every space</h2>
+                 </div>
+-                <a href="{{ route('products.index') }}" class="link-arrow">View all <x-icon name="arrow-right" :size="16" /></a>
++                <a href="{{ route('products.index') }}" class="link-arrow">View all @if ($designCount){{ $designCount }} @endif designs <x-icon name="arrow-right" :size="16" /></a>
+             </div>
+-            <div class="cat-grid">
+-                @foreach ($categories as $category)
+-                    <a href="{{ $category->url() }}" class="cat-card">
+-                        <span class="cat-card__icon"><x-icon :name="$category['icon']" :size="26" /></span>
+-                        <span class="cat-card__name">{{ $category['name'] }}</span>
+-                        <span class="cat-card__blurb">{{ $category['blurb'] }}</span>
+-                        @if ($category->products_count)<span class="cat-card__count">{{ $category->products_count }} products</span>@endif
+-                        <span class="cat-card__go"><x-icon name="arrow-right" :size="18" /></span>
++            <div class="coll-grid">
++                @foreach ($categories->where('products_count', '>', 0) as $category)
++                    @php($photo = $category->image ?: ($collectionPhotos[$category->slug] ?? 'assets/tiles/porcious/super-white-room-1.webp'))
++                    <a href="{{ $category->url() }}" class="coll-card">
++                        <span class="coll-card__media"><img class="coll-card__img" src="{{ \App\Models\Product::assetUrl($photo) }}" alt="{{ $category['name'] }}" width="560" height="700" loading="lazy" decoding="async"></span>
++                        <span class="coll-card__row">
++                            <span class="coll-card__name">{{ $category['name'] }}</span>
++                            <span class="coll-card__count">{{ $category->products_count }} designs</span>
++                        </span>
++                        @if ($category['blurb'])<span class="coll-card__blurb">{{ $category['blurb'] }}</span>@endif
+                     </a>
+                 @endforeach
+             </div>
+         </div>
+     </section>
+ 
++    <section class="section section--tight" id="shop-by">
++        <div class="wrap shop-by">
++            <div>
++                <h2>Shop by size</h2>
++                <ul class="size-list">
++                    @foreach ($sizeLinks as [$key, $size, $feet, $w, $h, $label])
++                        <li><a class="size-link" href="{{ route('products.index', ['size' => [$label]]) }}" rel="nofollow"><i aria-hidden="true" style="width: {{ $w }}px; height: {{ $h }}px"></i><span><strong>{{ $size }}</strong><small>{{ $feet }}</small></span></a></li>
++                    @endforeach
++                    @if ($mosaic)
++                        <li><a class="size-link" href="{{ $mosaic->url() }}"><i aria-hidden="true" style="width: 28px; height: 28px; border-style: dashed"></i><span><strong>Mosaic sheets</strong><small>On mesh</small></span></a></li>
++                    @endif
++                </ul>
++            </div>
++            <div>
++                <h2>Shop by finish</h2>
++                <ul class="finish-list">
++                    @foreach ($finishLinks as $form => $label)
++                        <li><a class="finish-link" href="{{ route('products.index', ['form' => [$form]]) }}" rel="nofollow">{{ $label }}</a></li>
++                    @endforeach
++                </ul>
++            </div>
++        </div>
++    </section>
++
+     <section class="section section--white section--tight" id="applications">
+         <div class="wrap">
+             <div class="section__head">
+@@ -70,13 +120,13 @@
+             <div class="app-grid">
+                 @foreach ([
+                     ['Living room', 'home', 'Gloss marble, satin stone and large slabs'],
+-                    ['Bedroom', 'wood', 'Warm wood planks and soft matt tiles'],
++                    ['Bedroom', 'wood', 'Warm wood looks and soft matt tiles'],
+                     ['Kitchen', 'kitchen', 'Matt floors and easy-clean wall tiles'],
+-                    ['Bathroom', 'bath', 'Anti-skid floors and marble wall tiles'],
+-                    ['Terrace', 'sun', '20 mm pavers and rustic outdoor tiles'],
+-                    ['Parking', 'truck', 'Heavy-duty tiles built for vehicles'],
+-                    ['Mall', 'building', 'Full body and double charge for heavy traffic'],
+-                    ['Hotel', 'spark', 'Statement slabs, onyx and book-match'],
++                    ['Bathroom', 'bath', 'Anti-skid floors, mosaics and marble walls'],
++                    ['Lobby', 'building', 'Statement marble and onyx looks'],
++                    ['Hotel', 'spark', 'Large formats, onyx and book-match'],
++                    ['Showroom', 'layers', 'High gloss that shows off products'],
++                    ['Office', 'grid', 'Hard-wearing matt and stone looks'],
+                 ] as [$app, $icon, $text])
+                     <a href="{{ route('products.index', ['crop' => [$app]]) }}" class="app-card" rel="nofollow">
+                         <span class="app-card__icon"><x-icon :name="$icon" :size="22" /></span>
+@@ -87,10 +137,44 @@
+         </div>
+     </section>
+ 
++    @include('partials.product-row', ['id' => 'most-inquired', 'kicker' => 'Best sellers', 'title' => 'Most inquired by dealers & builders', 'products' => $top])
++
+     @include('partials.product-row', ['id' => 'trending', 'kicker' => 'Trending now', 'title' => 'Trending designs this week', 'products' => $trending, 'class' => 'section--white'])
+ 
+     @include('partials.product-row', ['id' => 'recommended', 'kicker' => $campaign ? ($campaign->offer_text ?: 'Recommended') : 'Picked for you', 'title' => 'Recommended for you', 'products' => $recommended])
+ 
++    <section class="section section--stone" id="how">
++        <div class="wrap">
++            <div class="section__head">
++                <div>
++                    <span class="kicker">How ordering works</span>
++                    <h2 class="section__title">From design to delivery in four steps</h2>
++                </div>
++            </div>
++            <ol class="steps">
++                <li class="step"><h3>Choose designs</h3><p>Filter by collection, finish, size and application, and open the full technical details.</p></li>
++                <li class="step"><h3>Send one inquiry</h3><p>Add the designs, sizes and area you need — like a shopping cart, minus the payment.</p></li>
++                <li class="step"><h3>Approve price &amp; samples</h3><p>We reply with a delivered price for your city and courier samples for approval.</p></li>
++                <li class="step"><h3>Truck dispatch from Morbi</h3><p>We confirm the order, pack it by batch and dispatch by truck or container on the agreed date.</p></li>
++            </ol>
++        </div>
++    </section>
++
++    <section class="dealer-band">
++        <img class="dealer-band__img" src="{{ asset('assets/tiles/porcious/jeff-lewis-black-room-1.webp') }}" alt="" aria-hidden="true" loading="lazy" decoding="async">
++        <div class="wrap dealer-band__inner">
++            <div class="dealer-band__copy">
++                <span class="kicker">For the trade</span>
++                <h2>Become a dealer, distributor or importer</h2>
++                <p>Grow your tile business with factory-direct porcelain tiles from Morbi: full truck or mixed loads, display support and private label.</p>
++            </div>
++            <div class="dealer-band__btns">
++                <a class="btn btn--light btn--lg" href="{{ route('contact') }}">Send a dealership inquiry <x-icon name="arrow-right" :size="18" /></a>
++                <a class="btn btn--outline btn--lg" href="#callback">Request a callback</a>
++            </div>
++        </div>
++    </section>
++
+     <section class="section">
+         <div class="wrap">
+             <div class="section__head section__head--center">
+@@ -124,71 +208,47 @@
+         </div>
+     </section>
+ 
+-    <section class="section section--white" id="how">
+-        <div class="wrap">
+-            <div class="section__head">
++    <section class="section section--white">
++        <div class="wrap about-split">
++            <img class="about-split__img" src="{{ asset('assets/tiles/porcious/taj-mahal-natural-edl-room-1.webp') }}" alt="Taj Mahal Natural porcelain tiles in a living room" width="560" height="700" loading="lazy" decoding="async">
++            <div class="about-split__copy">
+                 <div>
+-                    <span class="kicker">How it works</span>
+-                    <h2 class="section__title">From design selection to delivery in four steps</h2>
++                    <span class="kicker">The factory</span>
++                    <h2 class="section__title">{{ $settings->get('site_name') }}</h2>
++                    <p class="prose-lead">{{ $settings->get('about_intro') }}</p>
++                    <a href="{{ route('page', 'about') }}" class="link-arrow">Read more about us <x-icon name="arrow-right" :size="16" /></a>
+                 </div>
+-            </div>
+-            <ol class="steps">
+-                <li class="step"><h3>Choose designs</h3><p>Filter by collection, finish, size and application, and open the full technical details.</p></li>
+-                <li class="step"><h3>Build your enquiry</h3><p>Pick sizes and quantities in boxes or sq m — like a shopping cart, minus the payment.</p></li>
+-                <li class="step"><h3>Approve samples</h3><p>Send the enquiry or WhatsApp us. We share prices and courier samples for approval.</p></li>
+-                <li class="step"><h3>Production &amp; dispatch</h3><p>We confirm the order, pack it by batch and dispatch by truck or container on the agreed date.</p></li>
+-            </ol>
+-        </div>
+-    </section>
+-
+-    <section class="section section--white">
+-        <div class="wrap split">
+-            <div>
+-                <span class="kicker">About us</span>
+-                <h2 class="section__title">{{ $settings->get('site_name') }}</h2>
+-                <p class="prose-lead">{{ $settings->get('about_intro') }}</p>
+-                <a href="{{ route('page', 'about') }}" class="link-arrow">Read more about us <x-icon name="arrow-right" :size="16" /></a>
+-            </div>
+-            <div class="contact-card" id="callback">
+-                <h3>Get a call back</h3>
+-                <p>Leave your number — our sales team will call you about designs, prices, samples or dealership.</p>
+-                <form method="post" action="{{ route('lead.callback') }}" class="lead-form lead-form--compact" novalidate data-lead-form="callback" data-ajax-form="callback">
+-                    @csrf
+-                    <x-form-guard />
+-                    <x-contact-field id="cb-contact" />
+-                    <div class="f">
+-                        <label for="cb-name">Name <em>(optional)</em></label>
+-                        <input id="cb-name" name="name" maxlength="100" autocomplete="name">
++                <div class="contact-card" id="callback">
++                    <h3>Get a call back</h3>
++                    <p>Leave your number — our sales team will call you about designs, prices, samples or dealership.</p>
++                    <form method="post" action="{{ route('lead.callback') }}" class="lead-form lead-form--compact" novalidate data-lead-form="callback" data-ajax-form="callback">
++                        @csrf
++                        <x-form-guard />
++                        <x-contact-field id="cb-contact" />
++                        <div class="form-grid">
++                            <div class="f">
++                                <label for="cb-name">Name <em>(optional)</em></label>
++                                <input id="cb-name" name="name" maxlength="100" autocomplete="name">
++                            </div>
++                            <div class="f">
++                                <label for="cb-time">Best time to call</label>
++                                <select id="cb-time" name="preferred_time">
++                                    @foreach (['Any time', 'Morning (9–12)', 'Afternoon (12–4)', 'Evening (4–7)'] as $slot)<option>{{ $slot }}</option>@endforeach
++                                </select>
++                            </div>
++                        </div>
++                        <button class="btn btn--primary btn--block" type="submit" data-track="callback_submit">Request a call back</button>
++                        <p class="form-done" data-form-done hidden role="status"></p>
++                    </form>
++                    <div class="contact-card__btns contact-card__btns--row">
++                        @if ($wa)
++                            <a href="{{ $wa }}" class="btn btn--wa btn--block" target="_blank" rel="noopener" data-track="whatsapp_click"><x-icon name="whatsapp" /> WhatsApp</a>
++                        @endif
++                        @if ($settings->telUrl())
++                            <a href="{{ $settings->telUrl() }}" class="btn btn--outline btn--block" data-track="call_click"><x-icon name="phone" /> {{ $settings->get('phone_primary') }}</a>
++                        @endif
+                     </div>
+-                    <div class="f">
+-                        <label for="cb-time">Best time to call</label>
+-                        <select id="cb-time" name="preferred_time">
+-                            @foreach (['Any time', 'Morning (9–12)', 'Afternoon (12–4)', 'Evening (4–7)'] as $slot)<option>{{ $slot }}</option>@endforeach
+-                        </select>
+-                    </div>
+-                    <button class="btn btn--primary btn--block" type="submit" data-track="callback_submit">Request a call back</button>
+-                    <p class="form-done" data-form-done hidden role="status"></p>
+-                </form>
+-                <div class="contact-card__btns contact-card__btns--row">
+-                    @if ($wa)
+-                        <a href="{{ $wa }}" class="btn btn--wa btn--block" target="_blank" rel="noopener" data-track="whatsapp_click"><x-icon name="whatsapp" /> WhatsApp</a>
+-                    @endif
+-                    @if ($settings->telUrl())
+-                        <a href="{{ $settings->telUrl() }}" class="btn btn--outline btn--block" data-track="call_click"><x-icon name="phone" /> {{ $settings->get('phone_primary') }}</a>
+-                    @endif
+-                </div>
+-            </div>
+-        </div>
+-    </section>
+-
+-    <section class="section">
+-        <div class="wrap">
+-            <div class="cta-band">
+-                <div>
+-                    <h2>Become a dealer, distributor or importer</h2>
+-                    <p>Grow your tile business with factory-direct porcelain tiles from Morbi, including private label.</p>
+                 </div>
+-                <a class="btn btn--lime" href="{{ route('contact') }}">Send a dealership enquiry <x-icon name="arrow-right" :size="18" /></a>
+             </div>
+         </div>
+     </section>
+diff --git a/resources/views/site/product.blade.php b/resources/views/site/product.blade.php
+index 2e25319..6dd028b 100644
+--- a/resources/views/site/product.blade.php
++++ b/resources/views/site/product.blade.php
+@@ -191,6 +191,9 @@
+                             <a href="{{ $tel }}" class="btn btn--outline btn--icon" aria-label="Call us" data-track="call_click" data-product="{{ $product->id }}"><x-icon name="phone" :size="18" /></a>
+                         @endif
+                     </div>
++                    @if ($product->variants->pluck('label')->intersect(array_keys(config('tiles.boxes')))->isNotEmpty())
++                        <a href="#calculator" class="pdp__calc-link"><x-icon name="grid" :size="16" /> How many boxes do I need? Use the calculator</a>
++                    @endif
+                 </div>
+ 
+                 <ul class="pdp__trust">
+diff --git a/tests/Feature/CatalogTest.php b/tests/Feature/CatalogTest.php
+index 849d53c..368b3b4 100644
+--- a/tests/Feature/CatalogTest.php
++++ b/tests/Feature/CatalogTest.php
+@@ -140,7 +140,7 @@ public function test_search_suggest_returns_json(): void
+ 
+     public function test_home_shows_featured_products_and_category_counts(): void
+     {
+-        $this->get('/')->assertOk()->assertSee('Most inquired by dealers &amp; builders', false)->assertSee('20 products')->assertSee('Find the right tile for the space');
++        $this->get('/')->assertOk()->assertSee('Most inquired by dealers &amp; builders', false)->assertSee('20 designs')->assertSee('Find the right tile for the space');
+     }
+ 
+     public function test_sitemap_lists_products(): void

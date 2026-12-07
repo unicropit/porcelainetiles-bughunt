@@ -1,0 +1,72 @@
+<?php
+
+/*
+| Tile sizes for the requirement calculator (customer dashboard and product pages):
+| tiles per box and square metres per box. Edit to match your cartons.
+*/
+return [
+    'boxes' => [
+        '300 × 300 mm' => ['width' => 300, 'length' => 300, 'pcs' => 10, 'sqm' => 0.90],
+        '300 × 450 mm' => ['width' => 300, 'length' => 450, 'pcs' => 8, 'sqm' => 1.08],
+        '300 × 600 mm' => ['width' => 300, 'length' => 600, 'pcs' => 8, 'sqm' => 1.44],
+        '400 × 400 mm' => ['width' => 400, 'length' => 400, 'pcs' => 5, 'sqm' => 0.80],
+        '600 × 600 mm' => ['width' => 600, 'length' => 600, 'pcs' => 4, 'sqm' => 1.44],
+        '600 × 600 mm (20 mm)' => ['width' => 600, 'length' => 600, 'pcs' => 2, 'sqm' => 0.72],
+        '600 × 1200 mm' => ['width' => 600, 'length' => 1200, 'pcs' => 2, 'sqm' => 1.44],
+        '600 × 1200 mm (20 mm)' => ['width' => 600, 'length' => 1200, 'pcs' => 1, 'sqm' => 0.72],
+        '800 × 800 mm' => ['width' => 800, 'length' => 800, 'pcs' => 3, 'sqm' => 1.92],
+        '800 × 1600 mm' => ['width' => 800, 'length' => 1600, 'pcs' => 2, 'sqm' => 2.56],
+        '800 × 2400 mm' => ['width' => 800, 'length' => 2400, 'pcs' => 1, 'sqm' => 1.92],
+        '1200 × 1200 mm' => ['width' => 1200, 'length' => 1200, 'pcs' => 2, 'sqm' => 2.88],
+        '1200 × 2400 mm' => ['width' => 1200, 'length' => 2400, 'pcs' => 1, 'sqm' => 2.88],
+        '150 × 900 mm' => ['width' => 150, 'length' => 900, 'pcs' => 8, 'sqm' => 1.08],
+        '200 × 1000 mm' => ['width' => 200, 'length' => 1000, 'pcs' => 7, 'sqm' => 1.40],
+        '200 × 1200 mm' => ['width' => 200, 'length' => 1200, 'pcs' => 6, 'sqm' => 1.44],
+        // Mosaic sheets (catalogue packing details): pcs = sheets per box.
+        '303 × 303 mm mosaic (48 × 48 mm chips)' => ['width' => 303, 'length' => 303, 'pcs' => 13, 'sqm' => 1.20],
+        '294 × 313 mm sheet (19 mm penny rounds)' => ['width' => 294, 'length' => 313, 'pcs' => 20, 'sqm' => 1.84],
+        '277 × 322 mm sheet (2" hexagons)' => ['width' => 277, 'length' => 322, 'pcs' => 20, 'sqm' => 1.78],
+        '255 × 295 mm sheet (1" hexagons)' => ['width' => 255, 'length' => 295, 'pcs' => 20, 'sqm' => 1.50],
+        '303 × 303 mm sheet (48 × 48 mm squares)' => ['width' => 303, 'length' => 303, 'pcs' => 20, 'sqm' => 1.84],
+    ],
+
+    // States and union territories (campaign targeting, city pages).
+    'indian_states' => [
+        'Andaman and Nicobar Islands',
+        'Andhra Pradesh',
+        'Arunachal Pradesh',
+        'Assam',
+        'Bihar',
+        'Chandigarh',
+        'Chhattisgarh',
+        'Dadra and Nagar Haveli and Daman and Diu',
+        'Delhi',
+        'Goa',
+        'Gujarat',
+        'Haryana',
+        'Himachal Pradesh',
+        'Jammu and Kashmir',
+        'Jharkhand',
+        'Karnataka',
+        'Kerala',
+        'Ladakh',
+        'Lakshadweep',
+        'Madhya Pradesh',
+        'Maharashtra',
+        'Manipur',
+        'Meghalaya',
+        'Mizoram',
+        'Nagaland',
+        'Odisha',
+        'Puducherry',
+        'Punjab',
+        'Rajasthan',
+        'Sikkim',
+        'Tamil Nadu',
+        'Telangana',
+        'Tripura',
+        'Uttar Pradesh',
+        'Uttarakhand',
+        'West Bengal',
+    ],
+];
